@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Gemini API</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .success {
+            border-left: 4px solid #27ae60;
+            background: #e8f8f5;
+        }
+        .error {
+            border-left: 4px solid #e74c3c;
+            background: #fadbd8;
+        }
+        .info {
+            border-left: 4px solid #3498db;
+            background: #ebf5fb;
+        }
+        .loading {
+            color: #667eea;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Gemini API Tester</h1>
+        
+        <div class="test-section">
+            <h3>Current Configuration:</h3>
+            <p><strong>API Key:</strong> <span id="apiKeyDisplay">Loading...</span></p>
+            <p><strong>API URL:</strong> <span id="apiUrlDisplay">Loading...</span></p>
+        </div>
+
+        <div class="test-section">
+            <h3>Quick Tests:</h3>
+            <button onclick="testSimpleQuery()">Test Simple Query</button>
+            <button onclick="testMedicalQuery()">Test Medical Query</button>
+            <button onclick="testApiKey()">Validate API Key</button>
+        </div>
+
+        <div id="result"></div>
+    </div>
+
+    <script type="module">
+        // Import Firebase config to get the API key
+        import './firebase-config.js';
+        
+        // Wait for config to load
+        setTimeout(() => {
+            const apiKey = window.GEMINI_API_KEY || 'Not configured';
+            const apiUrl = window.GEMINI_API_URL || 'Not configured';
+            
+            document.getElementById('apiKeyDisplay').textContent = 
+                apiKey.substring(0, 10) + '...' + apiKey.substring(apiKey.length - 5);
+            document.getElementById('apiUrlDisplay').textContent = apiUrl;
+        }, 100);
+
+        // Test functions
+        window.testSimpleQuery = async function() {
+            showResult('Testing simple query...', 'loading');
+            
+            try {
+                const response = await callGeminiAPI('Say hello and introduce yourself in one sentence');
+                showResult('✅ SUCCESS!\n\nResponse:\n' + response, 'success');
+            } catch (error) {
+                showResult('❌ ERROR:\n\n' + error.message + '\n\nCheck browser console for details.', 'error');
+                console.error('Full error:', error);
+            }
+        };
+
+        window.testMedicalQuery = async function() {
+            showResult('Testing medical query...', 'loading');
+            
+            try {
+                const response = await callGeminiAPI('What are common symptoms of flu?');
+                showResult('✅ SUCCESS!\n\nResponse:\n' + response, 'success');
+            } catch (error) {
+                showResult('❌ ERROR:\n\n' + error.message, 'error');
+                console.error('Full error:', error);
+            }
+        };
+
+        window.testApiKey = async function() {
+            showResult('Validating API key...', 'loading');
+            
+            const apiKey = window.GEMINI_API_KEY;
+            
+            if (!apiKey || apiKey === 'YOUR_GEMINI_API_KEY_HERE') {
+                showResult('❌ API key is not configured!\n\nPlease add your Gemini API key in firebase-config.js', 'error');
+                return;
+            }
+
+            if (!apiKey.startsWith('AIza')) {
+                showResult('⚠️ WARNING: API key format may be incorrect.\n\nGemini API keys usually start with "AIza"', 'error');
+                return;
+            }
+
+            showResult('✅ API key format looks good!\n\nKey: ' + apiKey.substring(0, 10) + '...\n\nClick "Test Simple Query" to verify it works.', 'info');
+        };
+
+        async function callGeminiAPI(prompt) {
+            const apiKey = window.GEMINI_API_KEY;
+            const apiUrl = window.GEMINI_API_URL;
+
+            if (!apiKey || apiKey === 'YOUR_GEMINI_API_KEY_HERE') {
+                throw new Error('API key is not configured');
+            }
+
+            console.log('Making API request to:', apiUrl);
+            console.log('With key:', apiKey.substring(0, 10) + '...');
+
+            const response = await fetch(`${apiUrl}?key=${apiKey}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    contents: [{
+                        parts: [{
+                            text: prompt
+                        }]
+                    }],
+                    generationConfig: {
+                        temperature: 0.7,
+                        maxOutputTokens: 500,
+                    }
+                })
+            });
+
+            console.log('Response status:', response.status);
+
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({}));
+                console.error('Error response:', errorData);
+                
+                let errorMsg = `API Error ${response.status}: `;
+                if (response.status === 400) {
+                    errorMsg += 'Bad Request - ' + (errorData.error?.message || 'Invalid request format');
+                } else if (response.status === 403) {
+                    errorMsg += 'Forbidden - API key may be invalid or restricted';
+                } else if (response.status === 429) {
+                    errorMsg += 'Too Many Requests - API quota exceeded';
+                } else if (response.status === 401) {
+                    errorMsg += 'Unauthorized - API key is incorrect';
+                } else {
+                    errorMsg += errorData.error?.message || response.statusText;
+                }
+                
+                throw new Error(errorMsg);
+            }
+
+            const data = await response.json();
+            console.log('Success response:', data);
+
+            if (data.candidates && data.candidates[0] && data.candidates[0].content) {
+                return data.candidates[0].content.parts[0].text;
+            } else {
+                throw new Error('Invalid response structure: ' + JSON.stringify(data));
+            }
+        }
+
+        function showResult(message, type) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.className = 'result ' + type;
+            resultDiv.textContent = message;
+        }
+    </script>
+</body>
+</html>

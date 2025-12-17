@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Test - MediCare</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .test-container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 16px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+        .test-section h2 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        .status-ok {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .status-error {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        .test-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .test-link {
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .test-link:hover {
+            transform: translateY(-3px);
+        }
+        .console-output {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh;">
+    <div class="test-container">
+        <h1 style="text-align: center; color: #2c3e50; margin-bottom: 30px;">
+            <i class="fas fa-hospital"></i> MediCare Website Test
+        </h1>
+
+        <!-- File Check -->
+        <div class="test-section">
+            <h2><i class="fas fa-file-code"></i> File Check</h2>
+            <div id="fileCheck">Testing...</div>
+        </div>
+
+        <!-- Navigation Test -->
+        <div class="test-section">
+            <h2><i class="fas fa-link"></i> Page Navigation</h2>
+            <p>Click each link to test navigation:</p>
+            <div class="test-links">
+                <a href="dashboard.html" class="test-link">
+                    <i class="fas fa-home"></i><br>Dashboard
+                </a>
+                <a href="doctors.html" class="test-link">
+                    <i class="fas fa-user-md"></i><br>Doctors
+                </a>
+                <a href="appointments-history.html" class="test-link">
+                    <i class="fas fa-history"></i><br>History
+                </a>
+                <a href="profile.html" class="test-link">
+                    <i class="fas fa-user"></i><br>Profile
+                </a>
+            </div>
+        </div>
+
+        <!-- JavaScript Test -->
+        <div class="test-section">
+            <h2><i class="fas fa-code"></i> JavaScript Test</h2>
+            <div id="jsTest">Testing...</div>
+            <button onclick="testJS()" style="margin-top: 10px; padding: 10px 20px; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                Test JavaScript
+            </button>
+        </div>
+
+        <!-- Console Output -->
+        <div class="test-section">
+            <h2><i class="fas fa-terminal"></i> Console Output</h2>
+            <div id="consoleOutput" class="console-output">
+                Console messages will appear here...
+            </div>
+        </div>
+
+        <!-- Quick Fixes -->
+        <div class="test-section">
+            <h2><i class="fas fa-wrench"></i> Common Issues & Fixes</h2>
+            <ul style="line-height: 2;">
+                <li><strong>Server Running:</strong> Check if http-server is running on port 8080</li>
+                <li><strong>File Paths:</strong> All HTML/JS/CSS files should be in the same directory</li>
+                <li><strong>Browser Cache:</strong> Press Ctrl+F5 to hard refresh</li>
+                <li><strong>Console Errors:</strong> Open Developer Tools (F12) to see errors</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Capture console messages
+        const consoleOutput = document.getElementById('consoleOutput');
+        const originalLog = console.log;
+        const originalError = console.error;
+        const originalWarn = console.warn;
+
+        function addConsoleMessage(type, message) {
+            const time = new Date().toLocaleTimeString();
+            const color = type === 'error' ? '#dc3545' : type === 'warn' ? '#ffc107' : '#28a745';
+            consoleOutput.innerHTML += `<div style="color: ${color};">[${time}] ${type.toUpperCase()}: ${message}</div>`;
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        }
+
+        console.log = function(...args) {
+            addConsoleMessage('log', args.join(' '));
+            originalLog.apply(console, args);
+        };
+
+        console.error = function(...args) {
+            addConsoleMessage('error', args.join(' '));
+            originalError.apply(console, args);
+        };
+
+        console.warn = function(...args) {
+            addConsoleMessage('warn', args.join(' '));
+            originalWarn.apply(console, args);
+        };
+
+        // Test files exist
+        async function checkFiles() {
+            const files = [
+                'dashboard.html',
+                'dashboard.js',
+                'doctors.html',
+                'doctors.js',
+                'appointments-history.html',
+                'appointments-history.js',
+                'profile.html',
+                'profile.js',
+                'styles.css'
+            ];
+
+            let results = '<ul>';
+            for (const file of files) {
+                try {
+                    const response = await fetch(file, { method: 'HEAD' });
+                    if (response.ok) {
+                        results += `<li><span class="status-ok">✓</span> ${file} - OK</li>`;
+                        console.log(`${file} loaded successfully`);
+                    } else {
+                        results += `<li><span class="status-error">✗</span> ${file} - NOT FOUND</li>`;
+                        console.error(`${file} not found`);
+                    }
+                } catch (error) {
+                    results += `<li><span class="status-error">✗</span> ${file} - ERROR</li>`;
+                    console.error(`Error loading ${file}:`, error);
+                }
+            }
+            results += '</ul>';
+            document.getElementById('fileCheck').innerHTML = results;
+        }
+
+        // Test JavaScript
+        function testJS() {
+            const jsTest = document.getElementById('jsTest');
+            let result = '<ul>';
+            
+            // Test 1: Basic JS
+            result += '<li><span class="status-ok">✓</span> JavaScript is working</li>';
+            console.log('JavaScript test passed');
+            
+            // Test 2: Font Awesome
+            const icon = document.querySelector('.fas');
+            if (icon) {
+                result += '<li><span class="status-ok">✓</span> Font Awesome loaded</li>';
+                console.log('Font Awesome loaded');
+            } else {
+                result += '<li><span class="status-error">✗</span> Font Awesome NOT loaded</li>';
+                console.error('Font Awesome not loaded');
+            }
+            
+            // Test 3: CSS
+            const testDiv = document.querySelector('.test-container');
+            const bgColor = window.getComputedStyle(testDiv).backgroundColor;
+            if (bgColor !== 'rgba(0, 0, 0, 0)') {
+                result += '<li><span class="status-ok">✓</span> CSS loaded</li>';
+                console.log('CSS loaded successfully');
+            } else {
+                result += '<li><span class="status-error">✗</span> CSS NOT loaded</li>';
+                console.error('CSS not loaded');
+            }
+            
+            // Test 4: Local Storage
+            try {
+                localStorage.setItem('test', 'value');
+                localStorage.removeItem('test');
+                result += '<li><span class="status-ok">✓</span> Local Storage available</li>';
+                console.log('Local Storage available');
+            } catch (e) {
+                result += '<li><span class="status-error">✗</span> Local Storage NOT available</li>';
+                console.error('Local Storage error:', e);
+            }
+            
+            result += '</ul>';
+            jsTest.innerHTML = result;
+        }
+
+        // Run tests on load
+        window.addEventListener('DOMContentLoaded', function() {
+            console.log('Test page loaded');
+            checkFiles();
+            
+            setTimeout(() => {
+                testJS();
+            }, 1000);
+        });
+
+        // Catch any errors
+        window.addEventListener('error', function(e) {
+            console.error('Global error:', e.message);
+        });
+    </script>
+</body>
+</html>

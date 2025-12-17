@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare Hospital - Healthcare Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.5s ease;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .success-icon {
+            font-size: 100px;
+            color: #00a86b;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        h1 { color: #2c3e50; font-size: 36px; margin-bottom: 10px; }
+        .status {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .url {
+            background: #f8f9fa;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+            color: #0066cc;
+            font-weight: bold;
+        }
+        .links { display: grid; gap: 15px; margin: 30px 0; }
+        .btn {
+            background: linear-gradient(135deg, #0066cc, #0052a3);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.3);
+        }
+        .btn-secondary { background: linear-gradient(135deg, #6c757d, #5a6268); }
+        .info {
+            background: #e7f3ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .info p {
+            color: #2c3e50;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .info i { color: #0066cc; width: 24px; }
+        .redirect-message {
+            color: #6c757d;
+            margin-top: 30px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="success-icon">
+            <i class="fas fa-hospital"></i>
+        </div>
+        <h1>Welcome to MediCare Hospital</h1>
+        <div class="status">
+            <i class="fas fa-heartbeat"></i> Your Health, Our Priority
+        </div>
+        <div class="info">
+            <p><i class="fas fa-user-md"></i> <strong>Book appointments with top doctors</strong></p>
+            <p><i class="fas fa-calendar-check"></i> Manage your medical appointments</p>
+            <p><i class="fas fa-file-medical"></i> Access your health records</p>
+            <p><i class="fas fa-comments"></i> Chat with AI health assistant</p>
+        </div>
+        <div class="links">
+            <a href="/login.html" class="btn">
+                <i class="fas fa-sign-in-alt"></i> Login / Sign Up
+            </a>
+            <a href="javascript:void(0)" onclick="handleGuestMode()" class="btn btn-secondary">
+                <i class="fas fa-hospital"></i> Continue as Guest
+            </a>
+        </div>
+        <div class="redirect-message" style="display: none;">
+            <p><i class="fas fa-lightbulb"></i> Click above to get started</p>
+        </div>
+    </div>
+    <script>
+        // Handle guest mode
+        function handleGuestMode() {
+            localStorage.setItem('guestMode', 'true');
+            localStorage.setItem('guestUser', JSON.stringify({
+                name: 'Guest User',
+                email: 'guest@medicare.com'
+            }));
+            window.location.href = '/dashboard.html';
+        }
+    </script>
+</body>
+</html>

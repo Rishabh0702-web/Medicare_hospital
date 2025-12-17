@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuration Wizard - MediCare</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .wizard-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        .wizard-header {
+            background: linear-gradient(135deg, #0066cc, #0052a3);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .wizard-header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .wizard-body {
+            padding: 40px;
+        }
+        
+        .config-section {
+            margin-bottom: 40px;
+        }
+        
+        .config-section h2 {
+            color: #0066cc;
+            margin-bottom: 20px;
+            font-size: 24px;
+            border-bottom: 2px solid #0066cc;
+            padding-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+        
+        .form-group small {
+            display: block;
+            margin-top: 5px;
+            color: #6c757d;
+            font-size: 12px;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #0066cc, #0052a3);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            margin-top: 10px;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .output-box {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .alert-info {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            color: #0c5460;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            color: #155724;
+        }
+        
+        .alert-warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            color: #856404;
+        }
+        
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        
+        .step {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border-bottom: 3px solid #dee2e6;
+            position: relative;
+        }
+        
+        .step.active {
+            border-bottom-color: #0066cc;
+            color: #0066cc;
+            font-weight: 600;
+        }
+        
+        .step.completed {
+            border-bottom-color: #28a745;
+            color: #28a745;
+        }
+        
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #00a86b;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .copy-btn:hover {
+            background: #008c5a;
+        }
+        
+        .output-container {
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <div class="wizard-container">
+        <div class="wizard-header">
+            <h1>🔧 Configuration Wizard</h1>
+            <p>Set up your Firebase and Gemini API configuration in 3 easy steps</p>
+        </div>
+        
+        <div class="wizard-body">
+            <div class="step-indicator">
+                <div class="step active" id="step1">1. Firebase</div>
+                <div class="step" id="step2">2. Gemini API</div>
+                <div class="step" id="step3">3. Generate</div>
+            </div>
+            
+            <div class="alert alert-info">
+                <strong>ℹ️ Important:</strong> This wizard helps you generate the correct configuration. You'll still need to manually update <code>firebase-config.js</code> with the generated code.
+            </div>
+            
+            <!-- Step 1: Firebase Configuration -->
+            <div class="config-section" id="firebaseSection">
+                <h2>Step 1: Firebase Configuration</h2>
+                <p style="margin-bottom: 20px;">Get these values from <a href="https://console.firebase.google.com/" target="_blank">Firebase Console</a> → Project Settings → Your apps → SDK setup</p>
+                
+                <div class="form-group">
+                    <label>API Key *</label>
+                    <input type="text" id="apiKey" placeholder="AIzaSyXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX">
+                    <small>Found in Firebase Console → Project Settings → General</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>Auth Domain *</label>
+                    <input type="text" id="authDomain" placeholder="your-project.firebaseapp.com">
+                    <small>Usually: your-project-id.firebaseapp.com</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>Project ID *</label>
+                    <input type="text" id="projectId" placeholder="your-project-id">
+                    <small>Your Firebase project identifier</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>Storage Bucket *</label>
+                    <input type="text" id="storageBucket" placeholder="your-project.appspot.com">
+                    <small>Usually: your-project-id.appspot.com</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>Messaging Sender ID *</label>
+                    <input type="text" id="messagingSenderId" placeholder="123456789012">
+                    <small>Numeric ID for messaging</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>App ID *</label>
+                    <input type="text" id="appId" placeholder="1:123456789012:web:abcdef123456">
+                    <small>Your Firebase app identifier</small>
+                </div>
+            </div>
+            
+            <!-- Step 2: Gemini API -->
+            <div class="config-section" id="geminiSection">
+                <h2>Step 2: Gemini API Key</h2>
+                <p style="margin-bottom: 20px;">Get your API key from <a href="https://makersuite.google.com/app/apikey" target="_blank">Google AI Studio</a></p>
+                
+                <div class="form-group">
+                    <label>Gemini API Key *</label>
+                    <input type="text" id="geminiApiKey" placeholder="AIzaSyXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX">
+                    <small>Click "Create API Key" in Google AI Studio</small>
+                </div>
+            </div>
+            
+            <!-- Step 3: Generate -->
+            <div class="config-section">
+                <h2>Step 3: Generate Configuration</h2>
+                <button class="btn" onclick="generateConfig()">🚀 Generate Configuration</button>
+                <button class="btn btn-secondary" onclick="resetForm()">🔄 Reset Form</button>
+            </div>
+            
+            <!-- Output -->
+            <div class="config-section" id="outputSection" style="display: none;">
+                <h2>✅ Generated Configuration</h2>
+                <div class="alert alert-success">
+                    <strong>Success!</strong> Your configuration has been generated. Copy the code below and replace the content of <code>firebase-config.js</code>
+                </div>
+                
+                <div class="output-container">
+                    <button class="copy-btn" onclick="copyToClipboard()">📋 Copy</button>
+                    <div class="output-box" id="outputBox"></div>
+                </div>
+                
+                <div class="alert alert-warning" style="margin-top: 20px;">
+                    <strong>⚠️ Next Steps:</strong><br>
+                    1. Copy the generated code above<br>
+                    2. Open <code>firebase-config.js</code> in your project<br>
+                    3. Replace the entire file content with the copied code<br>
+                    4. Save the file<br>
+                    5. Test your application
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function generateConfig() {
+            // Get values
+            const apiKey = document.getElementById('apiKey').value.trim();
+            const authDomain = document.getElementById('authDomain').value.trim();
+            const projectId = document.getElementById('projectId').value.trim();
+            const storageBucket = document.getElementById('storageBucket').value.trim();
+            const messagingSenderId = document.getElementById('messagingSenderId').value.trim();
+            const appId = document.getElementById('appId').value.trim();
+            const geminiApiKey = document.getElementById('geminiApiKey').value.trim();
+            
+            // Validate
+            if (!apiKey || !authDomain || !projectId || !storageBucket || !messagingSenderId || !appId || !geminiApiKey) {
+                alert('❌ Please fill in all fields before generating the configuration.');
+                return;
+            }
+            
+            // Generate configuration code
+            const configCode = `// Firebase Configuration
+// Auto-generated by Configuration Wizard
+// Generated on: ${new Date().toLocaleString()}
+
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+import { getAuth } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+import { getFirestore } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+// Your Firebase configuration
+const firebaseConfig = {
+    apiKey: "${apiKey}",
+    authDomain: "${authDomain}",
+    projectId: "${projectId}",
+    storageBucket: "${storageBucket}",
+    messagingSenderId: "${messagingSenderId}",
+    appId: "${appId}"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// Export for use in other files
+window.auth = auth;
+window.db = db;
+
+// Gemini API Configuration
+window.GEMINI_API_KEY = '${geminiApiKey}';
+window.GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent';
+
+console.log('✅ Firebase initialized successfully');
+console.log('✅ Gemini API configured');
+console.log('🏥 MediCare Hospital System ready!');`;
+            
+            // Display output
+            document.getElementById('outputBox').textContent = configCode;
+            document.getElementById('outputSection').style.display = 'block';
+            
+            // Update step indicators
+            document.getElementById('step1').classList.add('completed');
+            document.getElementById('step1').classList.remove('active');
+            document.getElementById('step2').classList.add('completed');
+            document.getElementById('step2').classList.remove('active');
+            document.getElementById('step3').classList.add('active');
+            
+            // Scroll to output
+            document.getElementById('outputSection').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function copyToClipboard() {
+            const outputBox = document.getElementById('outputBox');
+            const text = outputBox.textContent;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const copyBtn = document.querySelector('.copy-btn');
+                const originalText = copyBtn.textContent;
+                copyBtn.textContent = '✓ Copied!';
+                copyBtn.style.background = '#28a745';
+                
+                setTimeout(() => {
+                    copyBtn.textContent = originalText;
+                    copyBtn.style.background = '#00a86b';
+                }, 2000);
+            }).catch(err => {
+                alert('Failed to copy. Please select and copy manually.');
+            });
+        }
+        
+        function resetForm() {
+            if (confirm('Are you sure you want to reset the form?')) {
+                document.getElementById('apiKey').value = '';
+                document.getElementById('authDomain').value = '';
+                document.getElementById('projectId').value = '';
+                document.getElementById('storageBucket').value = '';
+                document.getElementById('messagingSenderId').value = '';
+                document.getElementById('appId').value = '';
+                document.getElementById('geminiApiKey').value = '';
+                document.getElementById('outputSection').style.display = 'none';
+                
+                // Reset step indicators
+                document.getElementById('step1').classList.add('active');
+                document.getElementById('step1').classList.remove('completed');
+                document.getElementById('step2').classList.remove('active', 'completed');
+                document.getElementById('step3').classList.remove('active', 'completed');
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+        
+        // Auto-fill storage bucket when project ID changes
+        document.getElementById('projectId').addEventListener('input', function(e) {
+            const projectId = e.target.value.trim();
+            if (projectId) {
+                document.getElementById('authDomain').value = `${projectId}.firebaseapp.com`;
+                document.getElementById('storageBucket').value = `${projectId}.appspot.com`;
+            }
+        });
+    </script>
+</body>
+</html>

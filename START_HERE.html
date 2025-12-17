@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Local Server - MediCare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header i {
+            font-size: 80px;
+            color: #0066cc;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #6c757d;
+            font-size: 18px;
+        }
+        
+        .alert {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .alert i {
+            color: #ffc107;
+            margin-right: 10px;
+        }
+        
+        .alert h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .alert p {
+            color: #856404;
+            line-height: 1.6;
+        }
+        
+        .options {
+            display: grid;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .option-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 20px;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .option-card:hover {
+            border-color: #0066cc;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 102, 204, 0.2);
+        }
+        
+        .option-card h2 {
+            color: #0066cc;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+        
+        .option-card h2 i {
+            margin-right: 10px;
+        }
+        
+        .option-card p {
+            color: #6c757d;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .steps {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .step {
+            display: flex;
+            align-items: start;
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .step-number {
+            background: #0066cc;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        .step-content strong {
+            color: #2c3e50;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .step-content code {
+            background: #e9ecef;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            color: #dc3545;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #0066cc, #0052a3);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+            margin: 10px 5px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.3);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d, #5a6268);
+        }
+        
+        .recommended {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+        }
+        
+        .recommended h2 {
+            color: #155724;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #dee2e6;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <i class="fas fa-server"></i>
+            <h1>Start Local Server</h1>
+            <p>Choose your preferred method to run the website locally</p>
+        </div>
+
+        <div class="alert">
+            <h3><i class="fas fa-info-circle"></i> Important Notice</h3>
+            <p>This website uses ES6 modules and requires a local web server to function properly. Opening the HTML files directly (file://) won't work. Please choose one of the options below to start a local server.</p>
+        </div>
+
+        <div class="options">
+            <!-- Option 1: Node.js -->
+            <div class="option-card recommended">
+                <h2><i class="fas fa-star"></i> Option 1: Node.js (Recommended)</h2>
+                <p><strong>Best for:</strong> Easy setup, automatic browser opening</p>
+                
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <strong>Install Node.js (if not installed)</strong>
+                            Download from: <a href="https://nodejs.org/" target="_blank">https://nodejs.org/</a>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <strong>Double-click this file:</strong>
+                            <code>start-server.bat</code>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <strong>Browser opens automatically!</strong>
+                            Server runs on: http://localhost:8080
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Option 2: Python -->
+            <div class="option-card">
+                <h2><i class="fas fa-python"></i> Option 2: Python</h2>
+                <p><strong>Best for:</strong> Users who already have Python installed</p>
+                
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <strong>Check if Python is installed</strong>
+                            Open Command Prompt and type: <code>python --version</code>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <strong>Double-click this file:</strong>
+                            <code>start-server-python.bat</code>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <strong>Open browser manually:</strong>
+                            Go to: http://localhost:8080/dashboard.html
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Option 3: VS Code -->
+            <div class="option-card">
+                <h2><i class="fas fa-code"></i> Option 3: VS Code Live Server</h2>
+                <p><strong>Best for:</strong> Developers using Visual Studio Code</p>
+                
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <strong>Install Live Server Extension</strong>
+                            Open VS Code → Extensions → Search "Live Server" → Install
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <strong>Open project folder in VS Code</strong>
+                            File → Open Folder → Select project folder
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <strong>Right-click dashboard.html</strong>
+                            Select "Open with Live Server"
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Option 4: Manual Command -->
+            <div class="option-card">
+                <h2><i class="fas fa-terminal"></i> Option 4: Manual Command</h2>
+                <p><strong>Best for:</strong> Advanced users who prefer command line</p>
+                
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <strong>Open PowerShell in project folder</strong>
+                            Shift + Right-click in folder → "Open PowerShell window here"
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <strong>Run one of these commands:</strong><br>
+                            Node.js: <code>npx http-server -p 8080 -o</code><br>
+                            Python: <code>python -m http.server 8080</code>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <strong>Open browser:</strong>
+                            http://localhost:8080/dashboard.html
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>Need Help?</strong></p>
+            <p>Check the documentation files for more information</p>
+            <p style="margin-top: 20px;">
+                <i class="fas fa-lightbulb"></i> 
+                Once the server is running, the website will work perfectly with all features!
+            </p>
+        </div>
+    </div>
+</body>
+</html>

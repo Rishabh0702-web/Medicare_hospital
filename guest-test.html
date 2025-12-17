@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Guest Login Test</title>
+</head>
+<body>
+    <h1>Guest Login Test</h1>
+    <button id="guestBtn" onclick="testGuest()">Click Here for Guest Mode</button>
+    <p id="status"></p>
+    
+    <script>
+        function testGuest() {
+            document.getElementById('status').textContent = 'Setting guest mode...';
+            
+            // Store guest mode in localStorage
+            localStorage.setItem('guestMode', 'true');
+            localStorage.setItem('guestUser', JSON.stringify({
+                name: 'Guest User',
+                email: 'guest@medicare.com',
+                isGuest: true,
+                loginTime: new Date().toISOString()
+            }));
+            
+            document.getElementById('status').textContent = 'Guest mode set! Redirecting...';
+            
+            // Redirect to dashboard
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 1000);
+        }
+        
+        console.log('Test page loaded');
+    </script>
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare - Quick Start Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            color: #0066cc;
+            margin-bottom: 10px;
+            font-size: 36px;
+        }
+        
+        .subtitle {
+            color: #6c757d;
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 24px;
+            border-bottom: 2px solid #0066cc;
+            padding-bottom: 10px;
+        }
+        
+        .step {
+            background: #f8f9fa;
+            border-left: 4px solid #0066cc;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        
+        .step-number {
+            background: #0066cc;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .step h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .step p, .step ul {
+            color: #495057;
+            line-height: 1.8;
+        }
+        
+        .step ul {
+            margin-left: 40px;
+            margin-top: 10px;
+        }
+        
+        .step li {
+            margin-bottom: 8px;
+        }
+        
+        code {
+            background: #e9ecef;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+        
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        
+        .alert {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .alert strong {
+            color: #856404;
+        }
+        
+        .success {
+            background: #d4edda;
+            border-left-color: #28a745;
+        }
+        
+        .success strong {
+            color: #155724;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #0066cc, #0052a3);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: transform 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.3);
+        }
+        
+        .checklist {
+            list-style: none;
+            margin-left: 0 !important;
+        }
+        
+        .checklist li {
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .checklist li:before {
+            content: '☐';
+            position: absolute;
+            left: 0;
+            font-size: 20px;
+            color: #0066cc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏥 MediCare Hospital System</h1>
+        <p class="subtitle">Quick Start Guide - Get your hospital appointment system running in minutes!</p>
+        
+        <div class="alert">
+            <strong>⚠️ Important:</strong> This application requires Firebase and Gemini API credentials to function. Follow the steps below to configure them.
+        </div>
+        
+        <div class="section">
+            <h2>📋 Before You Start</h2>
+            <div class="step">
+                <h3><span class="step-number">✓</span> Prerequisites</h3>
+                <p>Make sure you have the following ready:</p>
+                <ul>
+                    <li>A Google/Gmail account (for Firebase and Gemini API)</li>
+                    <li>A modern web browser (Chrome, Firefox, Safari, or Edge)</li>
+                    <li>A local web server (VS Code Live Server, Python HTTP server, etc.)</li>
+                    <li>Basic knowledge of JavaScript and web development</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>🔥 Step 1: Firebase Setup</h2>
+            
+            <div class="step">
+                <h3><span class="step-number">1</span> Create Firebase Project</h3>
+                <ul>
+                    <li>Go to <a href="https://console.firebase.google.com/" target="_blank">Firebase Console</a></li>
+                    <li>Click "Add Project"</li>
+                    <li>Enter project name: <code>medicare-hospital</code></li>
+                    <li>Disable Google Analytics (optional for this project)</li>
+                    <li>Click "Create Project"</li>
+                </ul>
+            </div>
+            
+            <div class="step">
+                <h3><span class="step-number">2</span> Enable Authentication</h3>
+                <ul>
+                    <li>In your Firebase project, go to "Authentication"</li>
+                    <li>Click "Get Started"</li>
+                    <li>Click on "Sign-in method" tab</li>
+                    <li>Enable "Email/Password"</li>
+                    <li>Click "Save"</li>
+                </ul>
+            </div>
+            
+            <div class="step">
+                <h3><span class="step-number">3</span> Create Firestore Database</h3>
+                <ul>
+                    <li>Go to "Firestore Database"</li>
+                    <li>Click "Create database"</li>
+                    <li>Select "Start in test mode"</li>
+                    <li>Choose your nearest location</li>
+                    <li>Click "Enable"</li>
+                </ul>
+            </div>
+            
+            <div class="step">
+                <h3><span class="step-number">4</span> Get Firebase Config</h3>
+                <ul>
+                    <li>Go to Project Settings (gear icon)</li>
+                    <li>Scroll to "Your apps" section</li>
+                    <li>Click the web icon (<code>&lt;/&gt;</code>)</li>
+                    <li>Register app with nickname: <code>MediCare Web</code></li>
+                    <li>Copy the <code>firebaseConfig</code> object</li>
+                </ul>
+                <div class="code-block">
+const firebaseConfig = {
+    apiKey: "AIzaSy...",
+    authDomain: "medicare-hospital.firebaseapp.com",
+    projectId: "medicare-hospital",
+    storageBucket: "medicare-hospital.appspot.com",
+    messagingSenderId: "123456789",
+    appId: "1:123456789:web:abcdef"
+};</div>
+            </div>
+            
+            <div class="step">
+                <h3><span class="step-number">5</span> Update firebase-config.js</h3>
+                <p>Open <code>firebase-config.js</code> and replace the placeholder values with your actual Firebase configuration.</p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>🤖 Step 2: Gemini API Setup</h2>
+            
+            <div class="step">
+                <h3><span class="step-number">1</span> Get Gemini API Key</h3>
+                <ul>
+                    <li>Go to <a href="https://makersuite.google.com/app/apikey" target="_blank">Google AI Studio</a></li>
+                    <li>Sign in with your Google account</li>
+                    <li>Click "Create API Key"</li>
+                    <li>Select your Firebase project or create a new Google Cloud project</li>
+                    <li>Copy the generated API key</li>
+                </ul>
+            </div>
+            
+            <div class="step">
+                <h3><span class="step-number">2</span> Add API Key to Config</h3>
+                <p>Open <code>firebase-config.js</code> and replace the Gemini API key:</p>
+                <div class="code-block">
+window.GEMINI_API_KEY = 'AIzaSyXXXXXXXXXXXXXXXXXXXXXXXXXX';</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>🚀 Step 3: Run the Application</h2>
+            
+            <div class="step">
+                <h3><span class="step-number">1</span> Using VS Code Live Server</h3>
+                <ul>
+                    <li>Install "Live Server" extension in VS Code</li>
+                    <li>Right-click on <code>index.html</code></li>
+                    <li>Select "Open with Live Server"</li>
+                    <li>Browser will open automatically at <code>http://127.0.0.1:5500</code></li>
+                </ul>
+            </div>
+            
+            <div class="step">
+                <h3><span class="step-number">2</span> Alternative: Python HTTP Server</h3>
+                <p>Open terminal in project directory and run:</p>
+                <div class="code-block">
+# For Python 3
+python -m http.server 8000
+
+# Then open: http://localhost:8000</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>✅ Step 4: Test the Application</h2>
+            
+            <div class="step">
+                <h3><span class="step-number">1</span> Create a Test Account</h3>
+                <ul>
+                    <li>Click "Sign Up" on the login page</li>
+                    <li>Fill in your details</li>
+                    <li>Submit the form</li>
+                    <li>You should be redirected to the dashboard</li>
+                </ul>
+            </div>
+            
+            <div class="step">
+                <h3><span class="step-number">2</span> Book an Appointment</h3>
+                <ul>
+                    <li>Select a department (e.g., Cardiology)</li>
+                    <li>Choose a doctor from the dropdown</li>
+                    <li>Pick a future date</li>
+                    <li>Select a time slot</li>
+                    <li>Enter reason for visit</li>
+                    <li>Click "Book Appointment"</li>
+                </ul>
+            </div>
+            
+            <div class="step">
+                <h3><span class="step-number">3</span> Try the AI Assistant</h3>
+                <ul>
+                    <li>Click the "AI Assistant" button (bottom right)</li>
+                    <li>Ask: "I have a severe headache, which department should I visit?"</li>
+                    <li>AI should respond with helpful suggestions</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="alert success">
+            <strong>🎉 Success!</strong> If all tests pass, your hospital appointment system is ready to use!
+        </div>
+        
+        <div class="section">
+            <h2>📝 Configuration Checklist</h2>
+            <ul class="checklist">
+                <li>Firebase project created</li>
+                <li>Email/Password authentication enabled</li>
+                <li>Firestore database created</li>
+                <li>Firebase config updated in firebase-config.js</li>
+                <li>Gemini API key obtained</li>
+                <li>Gemini API key added to firebase-config.js</li>
+                <li>Application running on local web server</li>
+                <li>Test account created successfully</li>
+                <li>Test appointment booked successfully</li>
+                <li>AI assistant responding correctly</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>🛠️ Troubleshooting</h2>
+            
+            <div class="step">
+                <h3>Firebase Errors</h3>
+                <ul>
+                    <li><strong>Auth/network-request-failed:</strong> Check internet connection</li>
+                    <li><strong>Permission denied:</strong> Update Firestore security rules</li>
+                    <li><strong>Firebase not defined:</strong> Clear browser cache and reload</li>
+                </ul>
+            </div>
+            
+            <div class="step">
+                <h3>AI Assistant Issues</h3>
+                <ul>
+                    <li><strong>No response:</strong> Check Gemini API key is valid</li>
+                    <li><strong>API Error 400:</strong> Verify API key format</li>
+                    <li><strong>Rate limit:</strong> Wait a few minutes and try again</li>
+                </ul>
+            </div>
+            
+            <div class="step">
+                <h3>CORS Errors</h3>
+                <ul>
+                    <li>Don't open HTML files directly (file://)</li>
+                    <li>Always use a web server (Live Server, http-server, etc.)</li>
+                    <li>Check browser console for specific error messages</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>📚 Additional Resources</h2>
+            <ul>
+                <li><a href="README.md">Full Documentation (README.md)</a></li>
+                <li><a href="SETUP.md">Detailed Setup Guide (SETUP.md)</a></li>
+                <li><a href="https://firebase.google.com/docs" target="_blank">Firebase Documentation</a></li>
+                <li><a href="https://ai.google.dev/docs" target="_blank">Gemini API Documentation</a></li>
+            </ul>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="index.html" class="btn">🚀 Launch Application</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - MediCare</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-hospital"></i>
+                <span>MediCare Hospital</span>
+            </div>
+            <div class="nav-links">
+                <a href="dashboard.html" class="active"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="doctors.html"><i class="fas fa-user-md"></i> Doctors</a>
+                <a href="appointments-history.html"><i class="fas fa-history"></i> History</a>
+                <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                <button class="btn btn-secondary" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard -->
+    <div class="dashboard-container">
+        <!-- Welcome Section with Animation -->
+        <div class="welcome-section animated-fade-in">
+            <div class="welcome-content">
+                <div class="welcome-text">
+                    <h1>Welcome back, <span id="welcomeName" class="gradient-text">User</span>! 👋</h1>
+                    <p>Manage your appointments and health consultations with ease</p>
+                    <div class="quick-stats">
+                        <div class="stat-badge">
+                            <i class="fas fa-calendar-check"></i>
+                            <span id="totalAppointmentsCount">0</span>
+                            <small>Total Appointments</small>
+                        </div>
+                        <div class="stat-badge">
+                            <i class="fas fa-clock"></i>
+                            <span id="upcomingCount">0</span>
+                            <small>Upcoming</small>
+                        </div>
+                        <div class="stat-badge">
+                            <i class="fas fa-heart"></i>
+                            <span>24/7</span>
+                            <small>Available</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="welcome-illustration">
+                    <div class="floating-icon icon-1">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="floating-icon icon-2">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <div class="floating-icon icon-3">
+                        <i class="fas fa-hospital"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions animated-slide-up">
+            <button class="action-btn" onclick="scrollToBooking()">
+                <i class="fas fa-calendar-plus"></i>
+                <span>Book Appointment</span>
+            </button>
+            <button class="action-btn" onclick="window.location.href='doctors.html'">
+                <i class="fas fa-user-md"></i>
+                <span>Find Doctors</span>
+            </button>
+            <button class="action-btn" onclick="window.location.href='appointments-history.html'">
+                <i class="fas fa-history"></i>
+                <span>View History</span>
+            </button>
+            <button class="action-btn" onclick="window.location.href='profile.html'">
+                <i class="fas fa-user-circle"></i>
+                <span>My Profile</span>
+            </button>
+            <button class="action-btn" onclick="openEmergency()">
+                <i class="fas fa-ambulance"></i>
+                <span>Emergency</span>
+            </button>
+        </div>
+
+        <div class="dashboard-content">
+            <!-- Appointment Booking Section -->
+            <div class="card booking-card animated-slide-up" id="bookingSection">
+                <div class="card-header">
+                    <div class="header-content">
+                        <div class="header-icon">
+                            <i class="fas fa-calendar-plus"></i>
+                        </div>
+                        <div>
+                            <h2>Book New Appointment</h2>
+                            <p class="header-subtitle">Fill in the details to schedule your visit</p>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-icon" onclick="toggleBookingTips()" title="Booking Tips">
+                        <i class="fas fa-info-circle"></i>
+                    </button>
+                </div>
+                
+                <!-- Booking Tips Panel -->
+                <div id="bookingTips" class="tips-panel" style="display: none;">
+                    <div class="tips-content">
+                        <i class="fas fa-lightbulb"></i>
+                        <div>
+                            <strong>Quick Tips:</strong>
+                            <ul>
+                                <li>Book at least 24 hours in advance</li>
+                                <li>Arrive 15 minutes early for your appointment</li>
+                                <li>Bring your medical records if applicable</li>
+                                <li>Check doctor availability in real-time</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Steps -->
+                <div class="progress-steps">
+                    <div class="step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Department</div>
+                    </div>
+                    <div class="step" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Doctor</div>
+                    </div>
+                    <div class="step" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Date & Time</div>
+                    </div>
+                    <div class="step" data-step="4">
+                        <div class="step-number">4</div>
+                        <div class="step-label">Confirm</div>
+                    </div>
+                </div>
+
+                <form id="appointmentForm" class="animated-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="patientName">
+                                <i class="fas fa-user"></i> Patient Name
+                            </label>
+                            <input type="text" id="patientName" placeholder="Enter patient name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="department">
+                                <i class="fas fa-hospital-alt"></i> Department
+                            </label>
+                            <select id="department" required>
+                                <option value="">Select Department</option>
+                                <option value="Cardiology">Cardiology</option>
+                                <option value="Orthopedics">Orthopedics</option>
+                                <option value="Pediatrics">Pediatrics</option>
+                                <option value="General Medicine">General Medicine</option>
+                                <option value="Dermatology">Dermatology</option>
+                                <option value="ENT">ENT (Ear, Nose, Throat)</option>
+                                <option value="Neurology">Neurology</option>
+                                <option value="Gynecology">Gynecology</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="doctor">
+                                <i class="fas fa-user-md"></i> Doctor
+                            </label>
+                            <select id="doctor" required>
+                                <option value="">Select Department First</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointmentDate">
+                                <i class="fas fa-calendar"></i> Date
+                            </label>
+                            <input type="date" id="appointmentDate" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="timeSlot">
+                                <i class="fas fa-clock"></i> Time Slot
+                            </label>
+                            <select id="timeSlot" required>
+                                <option value="">Select Time</option>
+                                <option value="09:00 AM">09:00 AM</option>
+                                <option value="10:00 AM">10:00 AM</option>
+                                <option value="11:00 AM">11:00 AM</option>
+                                <option value="12:00 PM">12:00 PM</option>
+                                <option value="02:00 PM">02:00 PM</option>
+                                <option value="03:00 PM">03:00 PM</option>
+                                <option value="04:00 PM">04:00 PM</option>
+                                <option value="05:00 PM">05:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reason">
+                            <i class="fas fa-notes-medical"></i> Reason for Visit
+                        </label>
+                        <textarea id="reason" rows="4" placeholder="Describe your symptoms or reason for consultation..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-large">
+                        <span class="btn-text">
+                            <i class="fas fa-check"></i> Book Appointment
+                        </span>
+                        <span class="btn-loader" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Health Dashboard Section -->
+            <div class="card health-dashboard-card animated-slide-up">
+                <div class="card-header">
+                    <div class="header-content">
+                        <div class="header-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <div>
+                            <h2>Health Dashboard</h2>
+                            <p class="header-subtitle">Track your health metrics and vitals</p>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-icon" onclick="openHealthTracker()" title="Add Health Data">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                
+                <!-- Health Metrics -->
+                <div class="health-metrics">
+                    <div class="metric-card">
+                        <div class="metric-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <div class="metric-info">
+                            <span class="metric-label">Heart Rate</span>
+                            <span class="metric-value" id="heartRate">72 bpm</span>
+                            <span class="metric-status normal">Normal</span>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="fas fa-thermometer-half"></i>
+                        </div>
+                        <div class="metric-info">
+                            <span class="metric-label">Temperature</span>
+                            <span class="metric-value" id="temperature">98.6°F</span>
+                            <span class="metric-status normal">Normal</span>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="metric-info">
+                            <span class="metric-label">Blood Pressure</span>
+                            <span class="metric-value" id="bloodPressure">120/80</span>
+                            <span class="metric-status normal">Normal</span>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                            <i class="fas fa-lungs"></i>
+                        </div>
+                        <div class="metric-info">
+                            <span class="metric-label">Oxygen Level</span>
+                            <span class="metric-value" id="oxygenLevel">98%</span>
+                            <span class="metric-status normal">Normal</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Health Actions -->
+                <div class="health-actions">
+                    <button class="health-action-btn" onclick="viewHealthHistory()">
+                        <i class="fas fa-chart-line"></i>
+                        <span>View History</span>
+                    </button>
+                    <button class="health-action-btn" onclick="downloadHealthReport()">
+                        <i class="fas fa-file-download"></i>
+                        <span>Download Report</span>
+                    </button>
+                    <button class="health-action-btn" onclick="shareWithDoctor()">
+                        <i class="fas fa-share-alt"></i>
+                        <span>Share with Doctor</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Medical Services Section -->
+            <div class="card services-card animated-slide-up">
+                <div class="card-header">
+                    <div class="header-content">
+                        <div class="header-icon">
+                            <i class="fas fa-hospital"></i>
+                        </div>
+                        <div>
+                            <h2>Medical Services</h2>
+                            <p class="header-subtitle">Explore our healthcare services</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="services-grid">
+                    <div class="service-item" onclick="openService('lab-tests')">
+                        <div class="service-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <h3>Lab Tests</h3>
+                        <p>Book diagnostic tests</p>
+                        <span class="service-badge">Available</span>
+                    </div>
+                    
+                    <div class="service-item" onclick="openService('pharmacy')">
+                        <div class="service-icon">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <h3>Pharmacy</h3>
+                        <p>Order medicines online</p>
+                        <span class="service-badge">24/7</span>
+                    </div>
+                    
+                    <div class="service-item" onclick="openService('telemedicine')">
+                        <div class="service-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h3>Telemedicine</h3>
+                        <p>Video consultation</p>
+                        <span class="service-badge">Online</span>
+                    </div>
+                    
+                    <div class="service-item" onclick="openService('ambulance')">
+                        <div class="service-icon">
+                            <i class="fas fa-ambulance"></i>
+                        </div>
+                        <h3>Ambulance</h3>
+                        <p>Emergency transport</p>
+                        <span class="service-badge emergency">Emergency</span>
+                    </div>
+                    
+                    <div class="service-item" onclick="openService('health-packages')">
+                        <div class="service-icon">
+                            <i class="fas fa-box-open"></i>
+                        </div>
+                        <h3>Health Packages</h3>
+                        <p>Comprehensive checkups</p>
+                        <span class="service-badge">Popular</span>
+                    </div>
+                    
+                    <div class="service-item" onclick="openService('home-care')">
+                        <div class="service-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3>Home Care</h3>
+                        <p>Nursing at home</p>
+                        <span class="service-badge">New</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity / Notifications -->
+            <div class="card activity-card animated-slide-up">
+                <div class="card-header">
+                    <div class="header-content">
+                        <div class="header-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <div>
+                            <h2>Recent Activity</h2>
+                            <p class="header-subtitle">Stay updated with your health journey</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="activity-list" id="activityList">
+                    <div class="activity-item">
+                        <div class="activity-icon success">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Welcome to MediCare!</h4>
+                            <p>Your account has been set up successfully</p>
+                            <span class="activity-time">Just now</span>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon info">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Health Tip of the Day</h4>
+                            <p>Drink at least 8 glasses of water daily for optimal health</p>
+                            <span class="activity-time">Today</span>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon warning">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Appointment Reminder</h4>
+                            <p>Don't forget to book your regular checkup</p>
+                            <span class="activity-time">Yesterday</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-secondary btn-large" onclick="window.location.href='appointments-history.html'" style="margin-top: 20px;">
+                    <i class="fas fa-history"></i> View All Appointments
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Assistant Chat -->
+    <div class="ai-assistant">
+        <button class="ai-toggle" id="aiToggle" onclick="toggleAIChat()">
+            <i class="fas fa-robot"></i>
+            <span>AI Assistant</span>
+        </button>
+        
+        <div class="ai-chat-container" id="aiChatContainer" style="display: none;">
+            <div class="ai-chat-header">
+                <div class="ai-chat-title">
+                    <i class="fas fa-robot"></i>
+                    <span>Medical Assistant</span>
+                </div>
+                <button class="ai-close" onclick="toggleAIChat()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="ai-chat-messages" id="aiChatMessages">
+                <div class="ai-message">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <p>Hello! I'm your medical assistant. I can help you with:</p>
+                        <ul>
+                            <li>Choosing the right department based on your symptoms</li>
+                            <li>Finding available doctors</li>
+                            <li>Answering general health queries</li>
+                            <li>Providing appointment preparation tips</li>
+                        </ul>
+                        <p>How can I assist you today?</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="ai-chat-input">
+                <input type="text" id="aiInput" placeholder="Type your question here...">
+                <button onclick="sendAIMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3>Confirm Cancellation</h3>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to cancel this appointment?</p>
+                <p class="modal-details" id="cancelDetails"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">No, Keep It</button>
+                <button class="btn btn-danger" onclick="confirmCancel()">Yes, Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+
+    <!-- Gemini API Configuration (separate file for easy key management) -->
+    <script src="gemini-api-config.js"></script>
+    
+    <!-- Firebase Configuration -->
+    <script type="module" src="firebase-config.js"></script>
+    
+    <!-- Auth Guard - Protects page from unauthorized access -->
+    <script type="module" src="auth-guard.js"></script>
+    
+    <script type="module" src="dashboard.js"></script>
+</body>
+</html>

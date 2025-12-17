@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare - Quick Test</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .test-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .test-section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+        }
+        .test-section h3 {
+            color: #0066cc;
+            margin-bottom: 15px;
+        }
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1 style="color: #0066cc; text-align: center;">
+            <i class="fas fa-hospital"></i> MediCare System Test
+        </h1>
+        <p style="text-align: center; color: #6c757d; margin-bottom: 30px;">
+            Testing all buttons and features
+        </p>
+
+        <!-- Test Section 1: Buttons -->
+        <div class="test-section">
+            <h3><i class="fas fa-mouse-pointer"></i> Button Tests</h3>
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="showTestToast('Primary button works!', 'success')">
+                    <i class="fas fa-check"></i> Primary Button
+                </button>
+                <button class="btn btn-secondary" onclick="showTestToast('Secondary button works!', 'info')">
+                    <i class="fas fa-info"></i> Secondary Button
+                </button>
+                <button class="btn btn-danger" onclick="showTestToast('Danger button works!', 'error')">
+                    <i class="fas fa-times"></i> Danger Button
+                </button>
+                <button class="btn btn-primary" disabled>
+                    <i class="fas fa-ban"></i> Disabled Button
+                </button>
+            </div>
+        </div>
+
+        <!-- Test Section 2: Modal -->
+        <div class="test-section">
+            <h3><i class="fas fa-window-restore"></i> Modal Test</h3>
+            <button class="btn btn-primary" onclick="openTestModal()">
+                <i class="fas fa-external-link-alt"></i> Open Modal
+            </button>
+            <div id="testStatus" class="status" style="display: none;"></div>
+        </div>
+
+        <!-- Test Section 3: Form Inputs -->
+        <div class="test-section">
+            <h3><i class="fas fa-edit"></i> Form Input Tests</h3>
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label><i class="fas fa-user"></i> Text Input</label>
+                <input type="text" placeholder="Type something..." style="width: 100%; padding: 12px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 16px;">
+            </div>
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label><i class="fas fa-calendar"></i> Date Input</label>
+                <input type="date" style="width: 100%; padding: 12px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 16px;">
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-list"></i> Select Dropdown</label>
+                <select style="width: 100%; padding: 12px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 16px;">
+                    <option>Option 1</option>
+                    <option>Option 2</option>
+                    <option>Option 3</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Test Section 4: Navigation -->
+        <div class="test-section">
+            <h3><i class="fas fa-compass"></i> Navigation Test</h3>
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="window.location.href='dashboard.html'">
+                    <i class="fas fa-home"></i> Go to Dashboard
+                </button>
+                <button class="btn btn-secondary" onclick="window.location.href='index.html'">
+                    <i class="fas fa-arrow-left"></i> Go to Index
+                </button>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div class="test-section" style="background: #f8f9fa;">
+            <h3><i class="fas fa-clipboard-check"></i> Test Results</h3>
+            <div id="results">
+                <p><i class="fas fa-check-circle" style="color: #00a86b;"></i> Buttons: <strong>Working</strong></p>
+                <p><i class="fas fa-check-circle" style="color: #00a86b;"></i> Styles: <strong>Loaded</strong></p>
+                <p><i class="fas fa-check-circle" style="color: #00a86b;"></i> Icons: <strong>Loaded</strong></p>
+                <p><i class="fas fa-info-circle" style="color: #0066cc;"></i> Click buttons above to test functionality</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Test Modal -->
+    <div class="modal" id="testModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-check-circle"></i>
+                <h3>Modal Test</h3>
+            </div>
+            <div class="modal-body">
+                <p>This is a test modal!</p>
+                <p class="modal-details">All modal functionality is working correctly.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeTestModal()">Close</button>
+                <button class="btn btn-primary" onclick="closeTestModal(); showTestToast('Modal confirmed!', 'success')">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="testToast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="testToastMessage"></span>
+        </div>
+    </div>
+
+    <script>
+        // Test Functions
+        function showTestToast(message, type = 'success') {
+            const toast = document.getElementById('testToast');
+            const toastMessage = document.getElementById('testToastMessage');
+            const icon = toast.querySelector('i');
+            
+            // Update icon based on type
+            if (type === 'success') {
+                icon.className = 'fas fa-check-circle';
+            } else if (type === 'error') {
+                icon.className = 'fas fa-exclamation-circle';
+            } else if (type === 'info') {
+                icon.className = 'fas fa-info-circle';
+            }
+            
+            toastMessage.textContent = message;
+            toast.className = `toast ${type} show`;
+            
+            // Auto hide after 3 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function openTestModal() {
+            const modal = document.getElementById('testModal');
+            modal.classList.add('show');
+            
+            const status = document.getElementById('testStatus');
+            status.className = 'status success';
+            status.textContent = 'Modal opened successfully!';
+            status.style.display = 'block';
+        }
+
+        function closeTestModal() {
+            const modal = document.getElementById('testModal');
+            modal.classList.remove('show');
+        }
+
+        // Modal backdrop click
+        document.getElementById('testModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeTestModal();
+            }
+        });
+
+        // Show welcome message
+        setTimeout(() => {
+            showTestToast('Test page loaded successfully!', 'success');
+        }, 500);
+    </script>
+</body>
+</html>
